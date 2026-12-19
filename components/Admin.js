@@ -23,13 +23,13 @@ function resize(file) {
     const img = new Image();
     const url = URL.createObjectURL(file);
     img.onload = () => {
-      const s = Math.min(1, 700 / Math.max(img.width, img.height));
+      const s = Math.min(1, 600 / Math.max(img.width, img.height));
       const c = document.createElement("canvas");
       c.width = Math.round(img.width * s);
       c.height = Math.round(img.height * s);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      res(c.toDataURL("image/jpeg", 0.8));
+      res(c.toDataURL("image/jpeg", 0.7));
     };
     img.onerror = () => rej(new Error("Could not read image"));
     img.src = url;
@@ -236,7 +236,7 @@ function Products({ products, reload, setErr }) {
         </div>
         <textarea placeholder="Description" value={f.d} onChange={set("d")} />
         <div className="f">
-          <input type="file" accept="image/*" multiple onChange={pick} />
+          <input type="file" accept="image/*,.heic,.heif" multiple onChange={pick} />
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {previewImages.map((img, idx) => (
               <img key={`${img}-${idx}`} src={img} alt="" style={{ height: 60, width: 60, objectFit: "cover", borderRadius: 8 }} />
