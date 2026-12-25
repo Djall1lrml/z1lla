@@ -6,7 +6,7 @@ import { getSettings } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zilla-store.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zilla-dz.vercel.app/";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,6 +24,10 @@ export const metadata = {
     "ZILLA STORE",
   ],
   applicationName: "ZILLA STORE",
+  icons: {
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     title: "ZILLA STORE · Vintage Tech",
@@ -32,10 +36,10 @@ export const metadata = {
     siteName: "ZILLA STORE",
     locale: "en_US",
     type: "website",
-    images: [{ url: "/logo.jpg", width: 1200, height: 630, alt: "ZILLA STORE" }],
+    images: [{ url: "/logo.jpg", alt: "ZILLA STORE" }],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "ZILLA STORE · Vintage Tech",
     description: "Tested vintage digital cameras, PSP, iPods and more, delivered across Algeria.",
     images: ["/logo.jpg"],
