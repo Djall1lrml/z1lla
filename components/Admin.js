@@ -17,7 +17,7 @@ async function call(url, method = "GET", data) {
   return d;
 }
 
-// Resize an image file to a JPEG data URL (max 700px) so it stays small.
+// Resize an image file to a JPEG data URL (max 600px) so it stays small.
 function resize(file) {
   return new Promise((res, rej) => {
     const img = new Image();
@@ -66,6 +66,8 @@ function Dashboard({ orders, products }) {
   const revenue = orders.filter((o) => o.st === "Delivered").reduce((s, o) => s + o.total, 0);
   const pending = live.filter((o) => o.st === "New" || o.st === "Confirmed").length;
   const low = products.filter((p) => p.s < 3).length;
+  const deskCount = live.filter((o) => o.delivery_type === "Desk").length;
+  const homeCount = live.filter((o) => (o.delivery_type || "Home") === "Home").length;
   const by = STATUSES.map((s) => ({ s, n: orders.filter((o) => o.st === s).length }));
   const max = Math.max(1, ...by.map((x) => x.n));
   return (
@@ -73,6 +75,8 @@ function Dashboard({ orders, products }) {
       <div className="stats">
         <div className="st"><b>{orders.length}</b>Orders</div>
         <div className="st"><b>{pending}</b>To handle</div>
+        <div className="st"><b>{homeCount}</b>Home delivery</div>
+        <div className="st"><b>{deskCount}</b>Stop desk</div>
         <div className="st"><b>{fm(revenue)}</b>Delivered revenue</div>
         <div className="st"><b>{low}</b>Low / sold-out products</div>
       </div>
@@ -115,7 +119,7 @@ function Orders({ orders, reload, setErr }) {
       <div className="tbl">
         <table>
           <thead>
-            <tr><th>#</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
+            <tr><th>#</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Delivery</th><th>Status</th></tr>
           </thead>
           <tbody>
             {list.map((o) => (
@@ -130,13 +134,18 @@ function Orders({ orders, reload, setErr }) {
                 <td>{(o.items || []).map((i, k) => <div key={k}>{i.q}× {i.n}</div>)}</td>
                 <td>{fm(o.total)}</td>
                 <td>
+                  <span style={{ fontWeight: 700, color: o.delivery_type === "Desk" ? "#b42318" : "var(--g)" }}>
+                    {o.delivery_type === "Desk" ? "Stop desk" : "Home"}
+                  </span>
+                </td>
+                <td>
                   <select value={o.st} onChange={(e) => setSt(o.id, e.target.value)}>
                     {STATUSES.map((s) => <option key={s}>{s}</option>)}
                   </select>
                 </td>
               </tr>
             ))}
-            {!list.length && <tr><td colSpan={6} className="mu">No orders.</td></tr>}
+            {!list.length && <tr><td colSpan={7} className="mu">No orders.</td></tr>}
           </tbody>
         </table>
       </div>

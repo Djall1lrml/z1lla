@@ -24,6 +24,8 @@ export const POST = api(async (req) => {
 
   const settings = await getSettings();
   const wilayaFee = (settings.wilaya_fees || []).find((row) => row.wilaya === wilaya) || {};
+    const knownWilaya = (settings.wilaya_fees || []).some((row) => row.wilaya === wilaya);
+  if (settings.wilaya_fees?.length && !knownWilaya) throw new HttpError(400, "Delivery is not available to this wilaya.");
   const fee = deliveryType === "Desk" ? Number(wilayaFee.desk_fee ?? settings.desk_fee ?? 0) : Number(wilayaFee.home_fee ?? settings.home_fee ?? 0);
   if (!Number.isFinite(fee) || fee < 0) throw new HttpError(400, "Invalid delivery fee.");
 
